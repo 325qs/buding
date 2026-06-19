@@ -1,0 +1,24 @@
+{
+  "hooks": {
+    "prediction-immutability": {
+      "path": "./hooks/prediction-immutability.sh",
+      "trigger": "on_prediction_write",
+      "description": "预测写入时计算并记录内容 hash，后续检测非法修改"
+    },
+    "session-start": {
+      "path": "./hooks/session-start.sh",
+      "trigger": "on_session_start",
+      "description": "会话启动时检查环境状态、更新看板"
+    },
+    "log-event": {
+      "path": "./hooks/log-event.sh",
+      "trigger": "on_post_tool",
+      "description": "被动记录使用日志"
+    },
+    "bump-trigger-monitor": {
+      "path": "./hooks/bump-trigger-monitor.sh",
+      "trigger": "on_retro_complete",
+      "description": "每次复盘后检查是否达到 Bump 阈值并提示用户"
+    }
+  }
+}
